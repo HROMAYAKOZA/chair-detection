@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Анализ зала — камера</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1>Анализ заполненности зала (камера)</h1>
+    <div class="mode-links">
+      <a class="mode-link secondary" href="/">Изображение</a>
+      <a class="mode-link" href="#">Камера</a>
+    </div>
+  </div>
+
+<div class="controls">
+  <button class="btn" id="startCam">Запустить</button>
+  <button class="btn secondary" id="stopCam" disabled>Остановить</button>
+  <label>Интервал (мс): <input id="interval" type="number" value="1000"></label>
+</div>
+
+<div class="viewer">
+  <video id="video" autoplay playsinline style="display:none;"></video>
+  <canvas id="canvas"></canvas>
+  <div class="overlay-stats">
+    <div id="count">Стульев: —</div>
+    <div id="status">Статус: ожидание</div>
+  </div>
+</div>
+
+<script src="camera.js"></script>
+</div>
+</body>
+</html>

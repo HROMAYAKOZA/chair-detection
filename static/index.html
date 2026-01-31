@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Анализ зала — картинка</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="page-header">
+    <h1>Анализ заполненности по изображению</h1>
+    <div class="mode-links">
+      <a class="mode-link" href="#">Изображение</a>
+      <a class="mode-link secondary" href="/camera">Камера</a>
+    </div>
+  </div>
+
+<section class="upload-section controls">
+  <input class="input-file" type="file" id="imageInput">
+  <button class="btn" id="inferBtn">Обработать</button>
+  <div id="loading" style="display:none;"><span class="spinner"></span>&nbsp;Обработка...</div>
+</section>
+
+<div class="grid">
+  <section class="result-section">
+    <div class="viewer">
+      <canvas id="canvas"></canvas>
+      <div class="overlay-stats">
+        <div id="stats">Стульев: —</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="history-section">
+    <h2>История</h2>
+    <div class="history-controls">
+      <button class="btn secondary" id="refreshHistory">Обновить</button>
+      <button class="btn" id="parseDirBtn">Парсить папку</button>
+      <button class="btn secondary" id="clearHistoryBtn">Очистить историю</button>
+      <button class="btn" id="exportBtn">Экспорт Excel</button>
+    </div>
+    <ul id="historyList"></ul>
+    <div style="text-align:center; margin-top:12px;">
+      <button class="btn ghost" id="toggleHistoryBtn">Показать ещё</button>
+    </div>
+  </section>
+</div>
+
+</div>
+<script src="main.js"></script>
+</body>
+</html>

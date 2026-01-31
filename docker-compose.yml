@@ -1,0 +1,18 @@
+# Chair Detection Application - Docker Compose
+
+version: '3.8'
+
+services:
+  chair-detector:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=app.py
+      - MODEL_PATH=model/yolov8n.pt
+      - CHAIR_CONF_THRESHOLD=0.35
+    volumes:
+      - ./results:/app/results
+      - ./uploads:/app/uploads
+      - ./history.sqlite:/app/history.sqlite
+    restart: unless-stopped
